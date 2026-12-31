@@ -5,7 +5,7 @@
 
 ```html
 <div class="card" style="margin-top:24px">
-  <h3>Liebe Familie, liebe Freunde,</h3>
+  <h3>Liebe Freunde,</h3>
   <p>schön, dass ihr alle gekommen seid!</p>
   <p style="margin-top:12px">Ich weiß, was ihr jetzt denkt. Endlich Urlaub, endlich keine Arbeit, endlich keine Meetings mehr.</p>
 </div>
