@@ -103,7 +103,7 @@
 ---
 
 > Silvester 2026 &middot; Sitzendorf
-## Interaktives Familienquiz
+## Interaktives Freundesquiz
 ~ Wer von uns …
 
 - würde auf einer einsamen Insel zuerst nach dem WLAN-Passwort fragen?
@@ -116,7 +116,7 @@
 ```html
 <p class="hook"><b>Alle zeigen gleichzeitig auf die betreffende Person!</b></p>
 ```
-@ Interaktives Familienquiz
+@ Interaktives Freundesquiz
 
 ---
 
