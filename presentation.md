@@ -1,3 +1,12 @@
+> Sitzendorf &middot; 31. Dezember 2026
+## Silvester 2026
+
+!img assets/20261229_111131.jpg | Gruppenfoto bei einer gemeinsamen Wanderung
+
+@ Silvester 2026 · Sitzendorf
+
+---
+
 > Silvester 2026 &middot; Sitzendorf &middot; Begrüßung
 # 🎉 Silvester 2026
 ~ **Wir haben es wieder geschafft!**

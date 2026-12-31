@@ -20,8 +20,11 @@ Navigation wie im Original:
 
 ## Bearbeiten und bauen
 
-`presentation.md` enthält die zwölf Folien. Die ursprüngliche Textdatei liegt
+`presentation.md` enthält die dreizehn Folien. Die ursprüngliche Textdatei liegt
 unverändert daneben.
+
+Das Coverfoto liegt unter `assets/20261229_111131.jpg`. Beim Bauen wird es
+unverändert in die HTML-Datei eingebettet.
 
 ```sh
 python3 build.py presentation.md index.html
