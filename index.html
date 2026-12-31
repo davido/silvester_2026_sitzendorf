@@ -1,0 +1,234 @@
+<title>Silvester 2026 &#8211; Sitzendorf</title>
+<style>
+  :root{
+    --ink:#0b111b;--ink2:#111a28;--surface:#17222f;--surface2:#1d2a3a;
+    --line:#2a3a4e;--text:#e8eef4;--muted:#93a6ba;--faint:#6b7f94;
+    --teal:#2dd4bf;--teal-dim:#15463f;--fork:#5aa0e6;--vanilla:#34d399;
+    --amber:#f5b64a;--rose:#f1737a;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0}
+  .deck{background:radial-gradient(1200px 600px at 80% -10%,#16283a 0%,transparent 55%),radial-gradient(900px 500px at -10% 110%,#122032 0%,transparent 55%),var(--ink);
+    color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased;scroll-snap-type:y mandatory;height:100vh;overflow-y:auto}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  .slide{scroll-snap-align:start;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,6vw,88px);position:relative;border-bottom:1px solid rgba(255,255,255,.03)}
+  .wrap{width:100%;max-width:1040px;margin:0 auto}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:12px;margin:0 0 22px}
+  .eyebrow::before{content:"";width:28px;height:1px;background:var(--teal);opacity:.7}
+  .eyebrow.act{color:var(--amber)} .eyebrow.act::before{background:var(--amber)}
+  h1{font-size:clamp(34px,6.6vw,76px);line-height:1.02;letter-spacing:-.02em;margin:0;font-weight:800;text-wrap:balance}
+  h2{font-size:clamp(25px,4.2vw,46px);line-height:1.08;letter-spacing:-.015em;margin:0 0 26px;font-weight:750;text-wrap:balance}
+  .lede{font-size:clamp(16px,2.1vw,22px);color:var(--muted);line-height:1.5;max-width:64ch;margin:18px 0 0}
+  .kicker{color:var(--teal)} strong.hl{color:var(--text);font-weight:700}
+  .meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:40px;font-family:var(--mono);font-size:13px;color:var(--muted)}
+  .meta b{color:var(--text);font-weight:600}
+  .byline{margin-top:30px;font-family:var(--mono);font-size:12.5px;color:var(--faint);letter-spacing:.04em}
+  .hook{margin-top:22px;font-size:17px;line-height:1.55;color:var(--vanilla);max-width:780px} .hook b{color:var(--teal);font-weight:700}
+  ul.points{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:13px}
+  ul.points li{position:relative;padding-left:26px;font-size:clamp(15px,2vw,20px);line-height:1.45;color:#d4dfe9}
+  ul.points li::before{content:"";position:absolute;left:0;top:.6em;width:9px;height:9px;border:1.5px solid var(--teal);border-radius:2px;transform:rotate(45deg)}
+  code,.m{font-family:var(--mono);font-size:.86em;background:rgba(45,212,191,.09);color:#a9ece2;padding:2px 7px;border-radius:5px;border:1px solid rgba(45,212,191,.16)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:24px} @media(max-width:760px){.two{grid-template-columns:1fr}}
+  .card{background:linear-gradient(180deg,var(--surface),var(--ink2));border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+  .card h3{margin:0 0 10px;font-size:18px;letter-spacing:.01em} .card p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.5}
+  .tag{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+  .flow{display:flex;align-items:stretch;flex-wrap:wrap;margin-top:12px}
+  .node{flex:1 1 150px;min-width:140px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+  .node .nt{font-family:var(--mono);font-size:12px;color:var(--faint);text-transform:uppercase;letter-spacing:.12em}
+  .node .nm{font-size:15px;margin-top:6px;color:#dfe8f0;font-weight:600;overflow-wrap:anywhere;word-break:break-word}
+  .node.hub{border-color:var(--teal);background:linear-gradient(180deg,rgba(45,212,191,.12),rgba(45,212,191,.03));box-shadow:0 0 0 1px rgba(45,212,191,.25),0 10px 40px -18px rgba(45,212,191,.6)}
+  .node.hub .nm{color:var(--teal)}
+  .arrow{display:flex;align-items:center;justify-content:center;color:var(--teal);font-size:22px;padding:0 10px;flex:0 0 auto} @media(max-width:720px){.arrow{transform:rotate(90deg);width:100%;padding:6px 0}}
+  .fanout{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px} @media(max-width:720px){.fanout{grid-template-columns:repeat(2,1fr)}}
+  .leaf{background:var(--ink2);border:1px dashed var(--line);border-radius:10px;padding:12px;text-align:center;font-size:13px;color:var(--muted)}
+  .leaf b{display:block;color:#dbe6ef;font-size:14px;margin-bottom:2px}
+  .mapcols{display:grid;grid-template-columns:0.85fr 1.7fr;gap:22px} @media(max-width:820px){.mapcols{grid-template-columns:1fr}}
+  .col h3{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:15px;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase}
+  .dot{width:10px;height:10px;border-radius:50%} .dot.f{background:var(--fork)} .dot.v{background:var(--vanilla)} .dot.a{background:var(--amber)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-family:var(--mono);font-size:12px;padding:6px 10px;border-radius:7px;border:1px solid var(--line);background:var(--ink2);color:#cdd9e4;white-space:nowrap}
+  .chip.f{border-left:3px solid var(--fork)} .chip.v{border-left:3px solid var(--vanilla)} .chip.a{border-left:3px solid var(--amber)}
+  .grp{margin-bottom:15px} .grp .tag{display:block;margin-bottom:7px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:10px} @media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--surface)}
+  .stat .n{font-size:clamp(28px,5vw,44px);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--teal)}
+  .stat .l{color:var(--muted);font-size:13px;margin-top:4px;line-height:1.35}
+  .pill{display:inline-flex;gap:8px;align-items:center;font-family:var(--mono);font-size:12px;color:var(--vanilla);border:1px solid rgba(52,211,153,.3);background:rgba(52,211,153,.08);padding:4px 10px;border-radius:999px}
+  .timeline{display:flex;flex-wrap:wrap;margin-top:14px}
+  .tl{flex:1 1 150px;min-width:140px;border-top:2px solid var(--line);padding:16px 14px 0;position:relative}
+  .tl::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--ink);border:2px solid var(--teal)}
+  .tl.bad::before{border-color:var(--rose)} .tl.good::before{border-color:var(--vanilla)}
+  .tl .v{font-family:var(--mono);font-size:12px;color:var(--teal);letter-spacing:.08em}
+  .tl .h{font-weight:700;font-size:15px;margin:6px 0 4px} .tl .d{color:var(--muted);font-size:13px;line-height:1.4}
+  .tl .verdict{font-family:var(--mono);font-size:11px;margin-top:8px;display:inline-block}
+  .verdict.nogo{color:var(--rose)} .verdict.go{color:var(--vanilla)}
+  .defect{border-left:3px solid var(--rose)} .defect .tag{color:var(--rose)}
+  .gapcrown{text-align:center;font-family:var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#06231f;font-weight:800;background:linear-gradient(90deg,var(--teal),var(--vanilla));border-radius:10px;padding:13px}
+  .gapup{text-align:center;color:var(--teal);font-size:15px;line-height:1;opacity:.8}
+  .gaprow{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:stretch}
+  .gaprow .ly{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);display:flex;align-items:center}
+  .gap2{display:grid;grid-template-columns:1fr 1fr;gap:10px} @media(max-width:620px){.gap2{grid-template-columns:1fr}}
+  .gapblk{border:1px solid var(--line);border-radius:10px;padding:11px 14px;background:var(--surface);text-align:center}
+  .gapblk b{display:block;font-family:var(--mono);font-size:13.5px;color:#dfe8f0}
+  .gapblk small{color:var(--muted);font-size:11.5px}
+  .gapblk.found{border-color:var(--teal);background:linear-gradient(180deg,rgba(45,212,191,.12),rgba(45,212,191,.03))}
+  .gapblk.contract{border-left:3px solid var(--vanilla)} .gapblk.human{border-left:3px solid var(--fork)}
+  .gapblk.agent{border-left:3px solid var(--teal)} .gapblk.skill{border-left:3px solid var(--amber)}
+  .diagram{margin:14px 0 0;text-align:center}
+  .diagram img{max-width:100%;max-height:60vh;border-radius:12px;border:1px solid var(--line);background:#fff;box-shadow:0 20px 60px -30px rgba(0,0,0,.8)}
+  .diagram.small{margin-top:10px} .diagram.small img{max-height:16vh}
+  .diagram.med{margin-top:10px} .diagram.med img{max-height:50vh}
+  .diagram.big{margin-top:6px} .diagram.big img{max-height:74vh}
+  .outline{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 48px}
+  .outline li{display:flex;gap:16px;align-items:baseline;padding:12px 2px;border-top:1px solid var(--line)}
+  .outline .cn{font-family:var(--mono);color:var(--teal);font-size:15px;font-weight:700;min-width:30px}
+  .outline b{display:block;font-size:17px;color:var(--text);font-weight:650;margin-bottom:3px;font-family:var(--mono)}
+  .outline .d{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+  .tlbig{text-align:center;margin:6px 0 26px}
+  .tlbig .big{display:block;font-size:92px;font-weight:800;color:var(--teal);line-height:1;letter-spacing:-.02em}
+  .tlbig .lbl{display:block;font-size:15px;color:var(--vanilla);margin-top:12px}
+  .tlrow{display:flex;flex-direction:column;align-items:stretch;gap:0;max-width:640px;margin:0 auto}
+  .tlstep{border-top:2px solid var(--line);padding:16px 22px}
+  .tlstep.done{border-top-color:var(--teal)}
+  .tlstep b{display:block;font-size:26px;color:var(--text);margin:0 0 5px;letter-spacing:-.01em}
+  .tlstep.done b{color:var(--teal)}
+  .tlstep .who{display:block;font-size:13px;color:var(--muted);line-height:1.5}
+  .tlarr{display:flex;align-items:center;justify-content:center;color:var(--teal);font-size:22px;padding:4px 0}
+  .statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:10px}
+  .stat{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:rgba(255,255,255,.02)}
+  .stat .n{display:block;font-size:42px;font-weight:800;color:var(--teal);line-height:1;letter-spacing:-.02em}
+  .stat .k{display:block;font-size:14px;color:var(--text);margin-top:8px;font-weight:600}
+  .stat .s{display:block;font-size:11.5px;color:var(--muted);margin-top:3px}
+  .stab{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;margin-top:18px}
+  .stab th{text-align:right;color:var(--faint);font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.09em;padding:7px 14px;border-bottom:1px solid var(--line)}
+  .stab th:first-child,.stab td:first-child{text-align:left}
+  .stab td{text-align:right;padding:7px 14px;color:#cdd9e4;border-bottom:1px solid rgba(255,255,255,.04)}
+  .stab td:first-child{font-family:var(--mono);color:#dfe8f0}
+  .stab tr.tot td{color:var(--teal);font-weight:700;border-bottom:none}
+  .chain{max-width:800px;margin:14px auto 0}
+  .clayer{display:flex;align-items:center;gap:20px;border:1px solid var(--line);border-radius:14px;padding:16px 24px;background:rgba(255,255,255,.02)}
+  .clayer .role{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);min-width:90px}
+  .clayer .body b{display:block;font-family:var(--mono);font-size:20px;color:#eaf1f8;font-weight:700}
+  .clayer .body em{display:block;font-style:normal;font-size:12.5px;color:var(--muted);margin-top:4px}
+  .clayer .op{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--teal);border:1px solid rgba(52,211,153,.35);background:rgba(52,211,153,.08);padding:5px 12px;border-radius:999px;white-space:nowrap}
+  .clayer.base{border-color:rgba(52,211,153,.55);background:rgba(52,211,153,.09)}
+  .clayer.base .body b{color:var(--teal)}
+  .cjoin{text-align:center;color:var(--teal);font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:8px 0;opacity:.85}
+  .codecols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px} @media(max-width:860px){.codecols{grid-template-columns:1fr}} .codecols>pre{min-width:0} .codecols code.block{font-size:10.5px;line-height:1.5}
+  pre{margin:0;background:#070b12;border:1px solid var(--line);border-radius:12px;padding:15px 16px;overflow-x:auto}
+  pre .lang{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);display:block;margin-bottom:10px}
+  code.block{display:block;background:none;border:none;padding:0;color:#d4e2e0;font-family:var(--mono);font-size:12.5px;line-height:1.6;white-space:pre}
+  .kw{color:#7fb2ff} .str{color:#8fd99a} .fn{color:#f5b64a} .cm{color:#607488;font-style:italic} .ty{color:#2dd4bf}
+  .foot{position:absolute;left:clamp(28px,6vw,88px);right:clamp(28px,6vw,88px);bottom:22px;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11.5px;color:var(--faint);letter-spacing:.06em}
+  .progress{position:fixed;top:0;left:0;height:3px;background:var(--teal);width:0;z-index:50;transition:width .2s ease;box-shadow:0 0 12px rgba(45,212,191,.7)}
+  .hint{position:fixed;right:14px;top:12px;font-family:var(--mono);font-size:11px;color:var(--faint);z-index:50;opacity:.6}
+  @media print{
+    .deck{height:auto;overflow:visible;display:block;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .slide{min-height:auto;page-break-after:always;break-after:page;border:none}
+    .slide:last-child{page-break-after:auto;break-after:auto}
+    .progress,.hint{display:none}
+  }
+</style>
+<div class="progress" id="prog"></div>
+<div class="deck" id="deck">
+  <section class="slide"><div class="wrap">
+      <p class="eyebrow">Silvester 2026 &middot; Sitzendorf &middot; Begr&#252;&#223;ung</p>
+      <h1>&#127881; Silvester 2026</h1>
+      <p class="lede"><strong class="hl">Wir haben es wieder geschafft!</strong></p>
+      <p class="lede">Eine schonungslose Bilanz und ein v&#246;llig unrealistischer Ausblick auf 2027</p>
+      <div class="card" style="margin-top:24px">
+  <h3>Liebe Familie, liebe Freunde,</h3>
+  <p>sch&#246;n, dass ihr alle gekommen seid!</p>
+  <p style="margin-top:12px">Ich wei&#223;, was ihr jetzt denkt. Endlich Urlaub, endlich keine Arbeit, endlich keine Meetings mehr.</p>
+</div>
+<p class="hook">Und dann kommt David mit einer <b>PowerPoint-Pr&#228;sentation.</b></p>
+    </div><div class="foot"><span>Silvester 2026 &#183; Sitzendorf</span><span>01 / 10</span></div></section>
+  <section class="slide"><div class="wrap">
+      <p class="eyebrow">Silvester 2026 &middot; Sitzendorf</p>
+      <h2>Unsere Erfolge 2026</h2>
+      <p class="lede">Was haben wir dieses Jahr erreicht?</p>
+      <ul class="points"><li><strong class="hl">365 Tage</strong> erfolgreich &#252;berlebt.</li><li>Mindestens <strong class="hl">47-mal</strong> beschlossen, fr&#252;her schlafen zu gehen.</li><li>Unz&#228;hlige Passw&#246;rter vergessen.</li><li>Hunderte Nachrichten gelesen und mit &#8222;&#128514;&#8220; beantwortet, ohne tats&#228;chlich zu lachen.</li><li>Den K&#252;hlschrank ungef&#228;hr <strong class="hl">3.000-mal</strong> ge&#246;ffnet, in der Hoffnung, dass inzwischen etwas Neues drin ist.</li></ul>
+      <p class="hook">Eine beeindruckende Jahresbilanz!</p>
+    </div><div class="foot"><span>Unsere Erfolge 2026</span><span>02 / 10</span></div></section>
+  <section class="slide"><div class="wrap">
+      <p class="eyebrow">Silvester 2026 &middot; Sitzendorf</p>
+      <h2>K&#252;nstliche Intelligenz 2026</h2>
+      <p class="lede">Fr&#252;her fragten wir unsere <strong class="hl">Eltern</strong>.</p>
+      <p class="lede">Dann fragten wir <strong class="hl">Google</strong>.</p>
+      <p class="lede">Heute fragen wir <strong class="hl">ChatGPT</strong>.</p>
+      <p class="lede">Und wenn uns die Antwort nicht gef&#228;llt, fragen wir ChatGPT noch einmal, <strong class="hl">bis wir recht haben</strong>.</p>
+      <p class="hook">Diese Pr&#228;sentation ist &#252;brigens der Beweis daf&#252;r.</p>
+    </div><div class="foot"><span>K&#252;nstliche Intelligenz 2026</span><span>03 / 10</span></div></section>
+  <section class="slide"><div class="wrap">
+      <p class="eyebrow">Silvester 2026 &middot; Sitzendorf</p>
+      <h2>Die guten Vors&#228;tze f&#252;r 2027</h2>
+      <table class="stab" style="font-size:clamp(16px,2vw,20px)">
+  <thead><tr><th scope="col">Vorsatz</th><th scope="col">Voraussichtliche G&#252;ltigkeit</th></tr></thead>
+  <tbody>
+    <tr><td>Ges&#252;nder essen</td><td>2. Januar</td></tr>
+    <tr><td>Mehr Sport treiben</td><td>5. Januar</td></tr>
+    <tr><td>Weniger am Handy sein</td><td>1. Januar, 00:03 Uhr</td></tr>
+    <tr><td>Mehr Geld sparen</td><td>Bis zum ersten Sonderangebot</td></tr>
+    <tr><td>Weniger arbeiten</td><td>Bis zur n&#228;chsten E-Mail</td></tr>
+    <tr><td>Geduldiger werden</td><td>Bis zum n&#228;chsten Familienfr&#252;hst&#252;ck</td></tr>
+  </tbody>
+</table>
+    </div><div class="foot"><span>Die guten Vors&#228;tze f&#252;r 2027</span><span>04 / 10</span></div></section>
+  <section class="slide"><div class="wrap">
+      <p class="eyebrow">Silvester 2026 &middot; Sitzendorf</p>
+      <h2>Interaktives Familienquiz</h2>
+      <p class="lede">Wer von uns &#8230;</p>
+      <ul class="points"><li>w&#252;rde auf einer einsamen Insel zuerst nach dem WLAN-Passwort fragen?</li><li>sagt &#8222;Ich bin gleich fertig&#8220; und braucht noch 45 Minuten?</li><li>w&#252;rde einen Streit mit einem Navigationsger&#228;t anfangen?</li><li>schl&#228;ft beim Film ein und behauptet anschlie&#223;end, alles mitbekommen zu haben?</li><li>w&#252;rde selbst im Paradies etwas reklamieren?</li><li>k&#246;nnte problemlos drei Tage ohne Menschen auskommen, aber keine drei Stunden ohne Internet?</li></ul>
+      <p class="hook"><b>Alle zeigen gleichzeitig auf die betreffende Person!</b></p>
+    </div><div class="foot"><span>Interaktives Familienquiz</span><span>05 / 10</span></div></section>
+  <section class="slide"><div class="wrap">
+      <p class="eyebrow">Silvester 2026 &middot; Sitzendorf</p>
+      <h2>Die f&#252;nf gr&#246;&#223;ten L&#252;gen des Jahres</h2>
+      <ul class="points"><li><strong class="hl">1.</strong> Ich lege mich nur f&#252;r f&#252;nf Minuten hin.</li><li><strong class="hl">2.</strong> Ich esse wirklich nur ein kleines St&#252;ck.</li><li><strong class="hl">3.</strong> Ich bin schon unterwegs.</li><li><strong class="hl">4.</strong> Das brauche ich unbedingt.</li><li><strong class="hl">5.</strong> N&#228;chstes Jahr wird alles ruhiger.</li></ul>
+    </div><div class="foot"><span>Die f&#252;nf gr&#246;&#223;ten L&#252;gen des Jahres</span><span>06 / 10</span></div></section>
+  <section class="slide"><div class="wrap">
+      <p class="eyebrow">Silvester 2026 &middot; Sitzendorf</p>
+      <h2>Die Vorteile des &#196;lterwerdens</h2>
+      <ul class="points"><li>Man lernt jeden Tag neue Menschen kennen. Manchmal sogar dieselben.</li><li>Man kann seine eigenen Ostereier verstecken.</li><li>Man spart Geld f&#252;r &#220;berraschungsreisen, weil man schon im Keller vergessen hat, warum man dort ist.</li><li>Man freut sich &#252;ber abgesagte Verabredungen.</li><li>Wenn man um <strong class="hl">23 Uhr</strong> noch wach ist, gilt das bereits als Party.</li></ul>
+    </div><div class="foot"><span>Die Vorteile des &#196;lterwerdens</span><span>07 / 10</span></div></section>
+  <section class="slide"><div class="wrap">
+      <p class="eyebrow">Silvester 2026 &middot; Sitzendorf</p>
+      <h2>Wissenschaftliche Prognose f&#252;r 2027</h2>
+      <p class="lede">Mit hoher Wahrscheinlichkeit wird Folgendes eintreten:</p>
+      <ul class="points"><li>Die Deutsche Bahn wird um Verst&#228;ndnis bitten.</li><li>Die Politik wird eine umfassende Reform ank&#252;ndigen.</li><li>WhatsApp wird seine Datenschutzbestimmungen &#228;ndern.</li><li>Jemand aus der Familie wird den technischen Support von <strong class="hl">David</strong> ben&#246;tigen.</li><li>Im September werden &#252;berraschend wieder Weihnachtsartikel im Supermarkt auftauchen.</li></ul>
+    </div><div class="foot"><span>Wissenschaftliche Prognose f&#252;r 2027</span><span>08 / 10</span></div></section>
+  <section class="slide"><div class="wrap">
+      <p class="eyebrow">Silvester 2026 &middot; Sitzendorf</p>
+      <h2>Der wichtigste Vorsatz f&#252;r 2027</h2>
+      <p class="lede"><strong class="hl">Mehr Zeit miteinander verbringen.</strong></p>
+      <p class="lede"><strong class="hl">Mehr lachen.</strong></p>
+      <p class="lede">Weniger &#252;ber Dinge &#228;rgern, die wir ohnehin nicht &#228;ndern k&#246;nnen.</p>
+      <p class="lede">Und gelegentlich das Handy weglegen.</p>
+      <p class="hook">Aber erst, nachdem wir &#252;berpr&#252;ft haben, ob jemand auf unsere Silvestergr&#252;&#223;e geantwortet hat.</p>
+    </div><div class="foot"><span>Der wichtigste Vorsatz f&#252;r 2027</span><span>09 / 10</span></div></section>
+  <section class="slide"><div class="wrap">
+      <p class="eyebrow">Silvester 2026 &middot; Sitzendorf</p>
+      <h2>Auf ein wunderbares Jahr 2027! &#129346;</h2>
+      <p class="lede">Ich w&#252;nsche uns allen:</p>
+      <ul class="points"><li><strong class="hl">Gesundheit</strong>, die bleibt.</li><li><strong class="hl">Geld</strong>, das reicht.</li><li><strong class="hl">Freunde</strong>, die kommen.</li><li><strong class="hl">Probleme</strong>, die gehen.</li><li>Und gen&#252;gend <strong class="hl">Humor</strong> f&#252;r alles, was dazwischenkommt.</li></ul>
+      <p class="hook"><b>M&#246;ge 2027 so sch&#246;n werden, wie unser Leben auf Instagram aussieht!</b></p>
+    </div><div class="foot"><span>Auf ein wunderbares Jahr 2027!</span><span>10 / 10</span></div></section>
+</div>
+<div class="hint">&uarr; &darr; / space to navigate</div>
+<script>
+  var deck=document.getElementById('deck'),prog=document.getElementById('prog');
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  function update(){var h=deck.scrollHeight-deck.clientHeight;prog.style.width=(h>0?(deck.scrollTop/h*100):0)+'%';}
+  deck.addEventListener('scroll',update);update();
+  function reduceMo(){return !!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);}
+  function beh(){return reduceMo()?'auto':'smooth';}
+  // nearest slide by offset, so tall slides at small viewports never skip
+  function curIdx(){var y=deck.scrollTop,best=0,bd=Infinity;for(var i=0;i<slides.length;i++){var d=Math.abs(slides[i].offsetTop-y);if(d<bd){bd=d;best=i;}}return best;}
+  function go(d){var n=Math.max(0,Math.min(slides.length-1,curIdx()+d));slides[n].scrollIntoView({behavior:beh()});}
+  window.addEventListener('keydown',function(e){
+    if(e.key==='ArrowDown'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(1);}
+    else if(e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();go(-1);}
+    else if(e.key==='Home'){e.preventDefault();slides[0].scrollIntoView({behavior:beh()});}
+    else if(e.key==='End'){e.preventDefault();slides[slides.length-1].scrollIntoView({behavior:beh()});}});
+</script>
