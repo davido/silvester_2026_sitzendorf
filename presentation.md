@@ -189,3 +189,11 @@
 <p class="hook"><b>Möge 2027 so schön werden, wie unser Leben auf Instagram aussieht!</b></p>
 ```
 @ Auf ein wunderbares Jahr 2027!
+
+---
+
+> Fazit &middot; Unser Vorsatz für 2027
+## Der wichtigste Vorsatz:
+# Silvester 2027 wieder in ==Sitzendorf/Unterweißbach== feiern!!! 🥂
+
+@ Unser wichtigster Vorsatz für 2027

@@ -20,7 +20,7 @@ Navigation wie im Original:
 
 ## Bearbeiten und bauen
 
-`presentation.md` enthält die dreizehn Folien. Die ursprüngliche Textdatei liegt
+`presentation.md` enthält die vierzehn Folien. Die ursprüngliche Textdatei liegt
 unverändert daneben.
 
 Das Coverfoto liegt unter `assets/20261229_111131.jpg`. Beim Bauen wird es
