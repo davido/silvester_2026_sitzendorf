@@ -20,7 +20,7 @@ Navigation wie im Original:
 
 ## Bearbeiten und bauen
 
-`presentation.md` enthält die zehn Folien. Die ursprüngliche Textdatei liegt
+`presentation.md` enthält die elf Folien. Die ursprüngliche Textdatei liegt
 unverändert daneben.
 
 ```sh

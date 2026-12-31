@@ -68,6 +68,19 @@
 ---
 
 > Silvester 2026 &middot; Sitzendorf
+## Ein neuer Vorsatz für 2027
+
+~ Weniger mit dem Auto fahren.
+~ **Mehr mit der Bahn fahren.**
+
+```html
+<p class="hook"><b>Mit Rollkoffer! 🧳</b></p>
+```
+@ Ein neuer Vorsatz für 2027
+
+---
+
+> Silvester 2026 &middot; Sitzendorf
 ## Interaktives Familienquiz
 ~ Wer von uns …
 
